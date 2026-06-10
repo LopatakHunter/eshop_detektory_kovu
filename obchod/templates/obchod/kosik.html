@@ -1,0 +1,59 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Košík</title>
+
+    <link rel="stylesheet"
+          href="{% static 'obchod/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">MetalShop</div>
+</nav>
+
+<div class="detail-container">
+
+<h1>Košík</h1>
+
+{% for polozka in produkty %}
+
+<div style="margin-bottom:20px">
+
+    <h3>{{ polozka.produkt.nazev }}</h3>
+
+    <p>Množství: {{ polozka.mnozstvi }}</p>
+
+    <p>{{ polozka.mezisoucet }} Kč</p>
+
+    <a href="{% url 'odebrat_z_kosiku' polozka.produkt.id_produkt %}"
+       class="btn">
+        Odebrat
+    </a>
+
+</div>
+
+{% empty %}
+
+<p>Košík je prázdný.</p>
+
+{% endfor %}
+
+<hr>
+
+<h2>Celkem: {{ celkem }} Kč</h2>
+
+<br>
+
+<a href="{% url 'objednat' %}"
+   class="btn">
+    Dokončit objednávku
+</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="cs">
+...
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>{{ produkt.nazev }}</title>
+
+    <link rel="stylesheet"
+          href="{% static 'obchod/style.css' %}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            MetalShop
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Domů</a>
+        </div>
+
+    </nav>
+
+
+    <div class="detail-container">
+
+        <h1 class="detail-title">
+            {{ produkt.nazev }}
+        </h1>
+
+        <div class="detail-price">
+            {{ produkt.cena }} Kč
+        </div>
+
+        <p>
+            Skladem: {{ produkt.skladem }}
+        </p>
+
+        <a href="{% url 'pridat_do_kosiku' produkt.id_produkt %}"
+        class="btn">
+        Přidat do košíku
+        </a>
+
+        <br>
+
+        <p>
+            {{ produkt.poznamka }}
+        </p>
+
+        <br><br>
+
+        <a href="/" class="btn">
+            ← Zpět
+        </a>
+
+    </div>
+
+</body>
+</html>

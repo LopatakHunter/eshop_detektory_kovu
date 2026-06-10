@@ -1,0 +1,91 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>E-shop detektory kovů</title>
+
+    <link rel="stylesheet"
+          href="{% static 'obchod/style.css' %}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            MetalShop
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Domů</a>
+            <a href="/kategorie/">Kategorie</a>
+            <a href="/admin/">Admin</a>
+            <a href="/kosik/">🛒 Košík</a>
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <h1>Detektory kovů pro každého</h1>
+
+        <p>
+            Profesionální detektory, příslušenství a vybavení
+        </p>
+
+    </section>
+
+
+    <div class="container">
+
+        <div class="products-grid">
+
+            {% for produkt in produkty %}
+
+            <div class="product-card">
+
+                <img
+                    src="https://picsum.photos/400/250"
+                    class="product-image"
+                >
+
+                <div class="product-info">
+
+                    <h2 class="product-title">
+                        {{ produkt.nazev }}
+                    </h2>
+
+                    <div class="price">
+                        {{ produkt.cena }} Kč
+                    </div>
+
+                    <div class="stock">
+                        Skladem: {{ produkt.skladem }}
+                    </div>
+
+                    <a
+                        href="/produkt/{{ produkt.id_produkt }}/"
+                        class="btn"
+                    >
+                        Detail produktu
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

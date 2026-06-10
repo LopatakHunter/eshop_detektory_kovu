@@ -1,0 +1,76 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Kategorie</title>
+
+    <link rel="stylesheet"
+          href="{% static 'obchod/style.css' %}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        MetalShop
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Domů</a>
+        <a href="/kosik/">🛒 Košík</a>
+    </div>
+
+</nav>
+
+<div class="container">
+
+    <h1 style="margin-top: 40px;">
+        Kategorie
+    </h1>
+
+    <div class="products-grid">
+
+        {% for kategorie in kategorie %}
+
+        <div class="product-card">
+
+            <div class="product-info">
+
+                <h2 class="product-title">
+                    {{ kategorie.nazev }}
+                </h2>
+
+                <p>
+                    {{ kategorie.popis }}
+                </p>
+
+                <br>
+
+                <a href="{% url 'produkty_kategorie' kategorie.id_kategorie %}"
+                   class="btn">
+                    Zobrazit produkty
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>Žádné kategorie nebyly nalezeny.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
