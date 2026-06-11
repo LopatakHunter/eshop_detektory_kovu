@@ -291,3 +291,18 @@ body {
     color: #666;
     font-size: 1.1rem;
 }
+
+.school-project {
+    margin-top: 25px;
+    display: inline-block;
+
+    background-color: #fff3e6;
+    color: #cc6600;
+
+    border: 1px solid #ffb366;
+
+    padding: 12px 20px;
+    border-radius: 10px;
+
+    font-weight: 600;
+}
